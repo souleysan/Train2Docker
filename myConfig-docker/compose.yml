@@ -27,3 +27,16 @@ services:
     environment:
       - VIRTUAL_HOST=myprometheus.local
       - VIRTUAL_PORT=9090
+
+  myGrafana:
+    image: grafana/grafana:nightly-slim
+    container_name: grafana_container
+    volumes:
+      - grafana_volume:/var/lib/grafana
+    # ports:
+    #   - 3000:3000
+    environment:
+      - VIRTUAL_HOST=mygrafana.local
+      - VIRTUAL_PORT=3000
+    networks:
+      myNetwork:
