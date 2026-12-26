@@ -1,0 +1,17 @@
+
+
+networks:
+  myNetwork:
+    name: myNetwork
+
+services:
+
+  nginx-proxy:
+    image: jwilder/nginx-proxy
+    container_name: myProxyNginx
+    networks:
+      myNetwork:
+    ports:
+      - 80:80
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
