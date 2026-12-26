@@ -4,6 +4,14 @@ networks:
   myNetwork:
     name: myNetwork
 
+
+volumes:
+  grafana_volume:
+    name: grafana_volume
+  n8n_volume:
+    name: n8n_volume  
+
+
 services:
 
   nginx-proxy:
