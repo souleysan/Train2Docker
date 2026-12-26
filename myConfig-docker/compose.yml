@@ -24,36 +24,38 @@ services:
       - ./prometheus/alerts.rules.yml:/etc/prometheus/alerts.rules.yml
     networks:
       - myNetwork
+    # ports:          # nginx (classique)
+    #   - 9090:9090   # nginx (classique)
     environment:
-      - VIRTUAL_HOST=myprometheus.local
-      - VIRTUAL_PORT=9090
+      - VIRTUAL_HOST=myprometheus.local   # avec nginx-proxy
+      - VIRTUAL_PORT=9090                 # avec nginx-proxy
 
   myGrafana:
     image: grafana/grafana:nightly-slim
     container_name: grafana_container
     volumes:
       - grafana_volume:/var/lib/grafana
-    # ports:
-    #   - 3000:3000
+    # ports:          # nginx (classique)
+    #   - 3000:3000   # nginx (classique)
     environment:
-      - VIRTUAL_HOST=mygrafana.local
-      - VIRTUAL_PORT=3000
+      - VIRTUAL_HOST=mygrafana.local      # avec nginx-proxy
+      - VIRTUAL_PORT=3000                 # avec nginx-proxy
     networks:
       myNetwork:
   
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
-    # ports:
-    # - 8080:8080
-    environment:
-      - VIRTUAL_HOST=mycadvisor.local
-      - VIRTUAL_PORT=8080
+    # ports:          # nginx (classique)
+    # - 8080:8080     # nginx (classique)
     volumes:
     - /:/rootfs:ro
     - /var/run:/var/run:rw
     - /sys:/sys:ro
     - /var/lib/docker/:/var/lib/docker:ro
+    environment:
+      - VIRTUAL_HOST=mycadvisor.local     # avec nginx-proxy
+      - VIRTUAL_PORT=8080                 # avec nginx-proxy
     networks:
       myNetwork:
 
@@ -70,3 +72,14 @@ services:
       - VIRTUAL_HOST=myn8n.local  # avec nginx-proxy
       - VIRTUAL_PORT=5678         # avec nginx-proxy
       - N8N_SECURE_COOKIE=false   # avec nginx-proxy
+
+#  myNginx:
+#    image: nginx:stable-trixie-perl
+#    container_name: myNginx_container
+#    volumes:
+#      - ./html:/usr/share/nginx/html:ro
+#      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+#    networks:
+#      - myNetwork
+#    ports:
+#      - 80:80
