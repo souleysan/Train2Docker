@@ -9,11 +9,11 @@
 </div>
 
 <div align=center>
-    <img src=./doc_elements/docker.png height=50>
-    <img src=./doc_elements/grafana.png height=50>
-    <img src=./doc_elements/prometheus.png height=50>
-    <img src=./doc_elements/cadvisor.png height=50>
-    <img src=./doc_elements/nginx.png height=50>
+    <img src=./elements_doc/docker.png height=50>
+    <img src=./elements_doc/grafana.png height=50>
+    <img src=./elements_doc/prometheus.png height=50>
+    <img src=./elements_doc/cadvisor.png height=50>
+    <img src=./elements_doc/nginx.png height=50>
 </div>
 
 <br>
