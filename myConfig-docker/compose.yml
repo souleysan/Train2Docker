@@ -1,0 +1,85 @@
+
+
+networks:
+  myNetwork:
+    name: myNetwork
+
+services:
+
+  nginx-proxy:
+    image: jwilder/nginx-proxy
+    container_name: myProxyNginx
+    networks:
+      myNetwork:
+    ports:
+      - 80:80
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+
+  myPrometheus:
+    image: dhi.io/prometheus:3.16
+    container_name: myPrometheus_container
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alerts.rules.yml:/etc/prometheus/alerts.rules.yml
+    networks:
+      - myNetwork
+    # ports:          # nginx (classique)
+    #   - 9090:9090   # nginx (classique)
+    environment:
+      - VIRTUAL_HOST=myprometheus.local   # avec nginx-proxy
+      - VIRTUAL_PORT=9090                 # avec nginx-proxy
+
+  myGrafana:
+    image: grafana/grafana:nightly-slim
+    container_name: grafana_container
+    volumes:
+      - grafana_volume:/var/lib/grafana
+    # ports:          # nginx (classique)
+    #   - 3000:3000   # nginx (classique)
+    environment:
+      - VIRTUAL_HOST=mygrafana.local      # avec nginx-proxy
+      - VIRTUAL_PORT=3000                 # avec nginx-proxy
+    networks:
+      myNetwork:
+  
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    # ports:          # nginx (classique)
+    # - 8080:8080     # nginx (classique)
+    volumes:
+    - /:/rootfs:ro
+    - /var/run:/var/run:rw
+    - /sys:/sys:ro
+    - /var/lib/docker/:/var/lib/docker:ro
+    environment:
+      - VIRTUAL_HOST=mycadvisor.local     # avec nginx-proxy
+      - VIRTUAL_PORT=8080                 # avec nginx-proxy
+    networks:
+      myNetwork:
+
+  myN8n:
+    image: n8nio/n8n:nightly-62e63f5-pc
+    container_name: mynN8n_container
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - myNetwork
+    # ports:          # nginx (classique)
+    #   - 5678:5678   # nginx (classique)
+    environment:
+      - VIRTUAL_HOST=myn8n.local  # avec nginx-proxy
+      - VIRTUAL_PORT=5678         # avec nginx-proxy
+      - N8N_SECURE_COOKIE=false   # avec nginx-proxy
+
+#  myNginx:
+#    image: nginx:stable-trixie-perl
+#    container_name: myNginx_container
+#    volumes:
+#      - ./html:/usr/share/nginx/html:ro
+#      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+#    networks:
+#      - myNetwork
+#    ports:
+#      - 80:80
