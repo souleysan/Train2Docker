@@ -15,3 +15,15 @@ services:
       - 80:80
     volumes:
       - /var/run/docker.sock:/tmp/docker.sock:ro
+
+  myPrometheus:
+    image: dhi.io/prometheus:3.16
+    container_name: myPrometheus_container
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/alerts.rules.yml:/etc/prometheus/alerts.rules.yml
+    networks:
+      - myNetwork
+    environment:
+      - VIRTUAL_HOST=myprometheus.local
+      - VIRTUAL_PORT=9090
