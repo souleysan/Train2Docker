@@ -63,7 +63,7 @@ services:
     image: n8nio/n8n:nightly-62e63f5-pc
     container_name: mynN8n_container
     volumes:
-      - n8n_data:/home/node/.n8n
+      - n8n_volume:/home/node/.n8n
     networks:
       - myNetwork
     # ports:          # nginx (classique)
