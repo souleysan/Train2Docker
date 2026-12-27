@@ -1,0 +1,26 @@
+global:
+  evaluation_interval: 1m   # Evaluation des regles d'alerte --> alerts.rules.yml
+  scrape_interval: 1m       # Intervalle de collecte des metriques de chaque cible
+  scrape_timeout: 10s       # Collecte en echec apres 10 secondes sans reponses
+
+
+rule_files:
+  - 'alerts.rules.yml'      # Fichier de configuration des regles d'alerte, au meme endroit que celui-ci
+
+scrape_configs:
+  
+  # - job_name: 'job'
+  #   metrics_path: path    # A specifier, dispnsable
+  #   scrape_interval: 5s
+  #   static_configs:
+  #     - targets: ['job:port']
+
+  - job_name: 'cadvisor'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['cadvisor:8080']
+
+  - job_name: 'prometheus'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
