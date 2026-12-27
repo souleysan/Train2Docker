@@ -15,7 +15,6 @@
     <img src=./elements_doc/cadvisor.png height=50>
     <img src=./elements_doc/nginx.png height=50>
     <img src=./elements_doc/portainer.png height=50>
-    <img src=./elements_doc/n8n.png height=50>
 </div>
 
 <br>
@@ -24,7 +23,10 @@
 
 Ce projet s'inscrit dans un premier temps, dans l'exercice de conteneurisation de service puis d'application usuels, utiles à mon quotidien. <br>
 
-<!-- <img src=./doc_elements/n8n.png height=50> -->
+<div align=center>
+    <img src=./elements_doc/n8n.png height=50>
+</div>
+
 
 
 La surveillance/monitoring de ces services issus du processus de conteneurisaiton, qui conmprend l'étude de la santé de mes conteneurs, la visualisation des logs générés, le système d'alerting selon des contextes et critères défninis. <br>
