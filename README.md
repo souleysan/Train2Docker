@@ -14,6 +14,8 @@
     <img src=./elements_doc/prometheus.png height=50>
     <img src=./elements_doc/cadvisor.png height=50>
     <img src=./elements_doc/nginx.png height=50>
+    <img src=./elements_doc/portainer.png height=50>
+    <img src=./elements_doc/n8n.png height=50>
 </div>
 
 <br>
